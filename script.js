@@ -5,7 +5,7 @@ const pesoLbSpan = document.getElementById("pesoLb");
 const valorTotalSpan = document.getElementById("valorTotal");
 
 // Factor de conversión: 1 kg = 2.20462 libras
-const KG_A_LB = 2.20462;
+const KG_A_LB = 2;
 
 // Función para formatear moneda colombiana (COP)
 function formatearCOP(valor) {
