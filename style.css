@@ -1,0 +1,170 @@
+/* Variables y reset básico */
+:root {
+    --primary-color: #e67e22; /* Naranja pollo */
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --text-color: #333;
+    --result-bg: #fff3e0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Contenedor principal */
+.container {
+    background-color: var(--card-bg);
+    width: 100%;
+    max-width: 450px;
+    padding: 30px 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    border-top: 5px solid var(--primary-color);
+}
+
+h1 {
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 25px;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+/* Estilos de los inputs */
+.input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+input {
+    width: 100%;
+    padding: 12px 45px 12px 15px;
+    font-size: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+    outline: none;
+    background-color: #fafafa;
+}
+
+input:focus {
+    border-color: var(--primary-color);
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(230, 126, 34, 0.1);
+}
+
+/* Quitar flechas en input number */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+.unit {
+    position: absolute;
+    right: 15px;
+    color: #888;
+    font-weight: 500;
+    font-size: 0.95rem;
+    pointer-events: none;
+}
+
+/* Estilos para los resultados */
+.result-group {
+    background-color: var(--result-bg);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+}
+
+.result-item:not(:last-child) {
+    border-bottom: 1px dashed #e0e0e0;
+    margin-bottom: 5px;
+    padding-bottom: 10px;
+}
+
+.result-label {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.result-value {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    transition: all 0.2s ease;
+}
+
+/* El resultado final (precio) es más grande */
+.result-value.total {
+    font-size: 1.3rem;
+    color: #2c3e50;
+}
+
+/* Estilo para el separador de sección */
+.divider {
+    text-align: center;
+    margin: 20px 0 15px;
+    color: #aaa;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Mensaje de error o estado vacío */
+.empty-state {
+    color: #aaa;
+    font-style: italic;
+}
+
+/* Media query para pantallas muy pequeñas */
+@media (max-width: 360px) {
+    .container {
+        padding: 20px 15px;
+    }
+    h1 {
+        font-size: 1.3rem;
+    }
+    input {
+        font-size: 0.95rem;
+    }
+}
