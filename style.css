@@ -11,7 +11,7 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
@@ -21,39 +21,40 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    padding: 20px;
+    padding: 16px;
 }
 
 /* Contenedor principal */
 .container {
     background-color: var(--card-bg);
     width: 100%;
-    max-width: 450px;
-    padding: 30px 25px;
+    max-width: 500px;
+    padding: 28px 22px;
     border-radius: 16px;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
     border-top: 5px solid var(--primary-color);
 }
 
 h1 {
-    font-size: 1.5rem;
+    font-size: 2rem;          /* antes 1.5rem */
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 28px;
     color: #2c3e50;
-    font-weight: 600;
+    font-weight: 700;
+    line-height: 1.2;
 }
 
 /* Estilos de los inputs */
 .input-group {
-    margin-bottom: 20px;
+    margin-bottom: 22px;
 }
 
 label {
     display: block;
-    font-weight: 500;
-    margin-bottom: 8px;
-    font-size: 0.95rem;
-    color: #555;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 1.35rem;       /* antes 0.95rem */
+    color: #333;
 }
 
 .input-wrapper {
@@ -64,107 +65,109 @@ label {
 
 input {
     width: 100%;
-    padding: 12px 45px 12px 15px;
-    font-size: 1rem;
+    padding: 16px 60px 16px 16px;   /* más alto y espacio a la derecha */
+    font-size: 1.5rem;              /* antes 1rem */
+    font-weight: 600;
     border: 2px solid #ddd;
-    border-radius: 10px;
-    transition:
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
+    border-radius: 12px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
     outline: none;
     background-color: #fafafa;
+    color: #2c3e50;
 }
 
 input:focus {
     border-color: var(--primary-color);
     background-color: #fff;
-    box-shadow: 0 0 0 4px rgba(230, 126, 34, 0.1);
+    box-shadow: 0 0 0 4px rgba(230, 126, 34, 0.15);
 }
 
 /* Quitar flechas en input number */
-input[type="number"]::-webkit-inner-spin-button,
-input[type="number"]::-webkit-outer-spin-button {
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
-input[type="number"] {
+input[type=number] {
     -moz-appearance: textfield;
 }
 
 .unit {
     position: absolute;
-    right: 15px;
+    right: 16px;
     color: #888;
-    font-weight: 500;
-    font-size: 0.95rem;
+    font-weight: 600;
+    font-size: 1.25rem;       /* antes 0.95rem */
     pointer-events: none;
 }
 
 /* Estilos para los resultados */
 .result-group {
     background-color: var(--result-bg);
-    padding: 15px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    border-left: 4px solid var(--primary-color);
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    border-left: 5px solid var(--primary-color);
 }
 
 .result-item {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 5px 0;
-}
-
-.result-item:not(:last-child) {
-    border-bottom: 1px dashed #e0e0e0;
-    margin-bottom: 5px;
-    padding-bottom: 10px;
+    flex-direction: column;   /* etiqueta arriba, valor abajo → más legible en celular */
+    gap: 6px;
 }
 
 .result-label {
-    font-size: 0.95rem;
+    font-size: 1.1rem;        /* antes 0.95rem */
     color: #555;
+    font-weight: 500;
 }
 
 .result-value {
-    font-weight: 700;
-    font-size: 1.1rem;
+    font-weight: 800;
+    font-size: 2rem;          /* antes 1.1rem */
     color: var(--primary-color);
-    transition: all 0.2s ease;
+    line-height: 1.1;
 }
 
-/* El resultado final (precio) es más grande */
+/* El resultado final (precio) más grande aún */
 .result-value.total {
-    font-size: 1.3rem;
+    font-size: 2.4rem;        /* antes 1.3rem */
     color: #2c3e50;
 }
 
-/* Estilo para el separador de sección */
+/* Separador */
 .divider {
     text-align: center;
-    margin: 20px 0 15px;
+    margin: 24px 0 18px;
     color: #aaa;
-    font-size: 0.85rem;
+    font-size: 1rem;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
+    font-weight: 600;
 }
 
-/* Mensaje de error o estado vacío */
-.empty-state {
-    color: #aaa;
-    font-style: italic;
-}
-
-/* Media query para pantallas muy pequeñas */
-@media (max-width: 360px) {
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 400px) {
     .container {
-        padding: 20px 15px;
+        padding: 22px 16px;
     }
     h1 {
-        font-size: 1.3rem;
+        font-size: 1.7rem;
+    }
+    label {
+        font-size: 1.25rem;
     }
     input {
-        font-size: 0.95rem;
+        font-size: 1.4rem;
+        padding: 14px 55px 14px 14px;
+    }
+    .unit {
+        font-size: 1.15rem;
+    }
+    .result-value {
+        font-size: 1.8rem;
+    }
+    .result-value.total {
+        font-size: 2.1rem;
     }
 }
